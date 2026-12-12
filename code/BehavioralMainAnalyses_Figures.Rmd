@@ -7,7 +7,7 @@ output:
     toc: true
     toc_float: true
     toc_depth: 2
-    css: "here::here(\"/Users/tur61139/Documents/GitHub/ugr-emoreg/mk_pro.css\")"
+    css: "../mk_pro.css"
   pdf_document:
     toc: true
     toc_depth: '2'
@@ -73,9 +73,8 @@ nrow(df) # 138 subs
 # Behavioral sensitivity to fairness calculation
 The 4 different slopes for sensitivities to fairness based on the behavioral data: all-trial, social trials only, nonsocial trials only, then the difference scored social - nonsocial. 
 
-The slopes saved in the subject-level .csv are the values used as covariates in the FSL group models, so those are also used for all analyses below so that neural and behavioral results are aligned. 
+Participant-level regressions use the saved `slope_all` and `diff_slope`. Context-dependent imaging models used the centered saved `diff_slope`. The recomputation below is a separate check. See [analysis notes](https://github.com/DVS-Lab/ugr-emoreg/blob/main/docs/analysis.md) for details of this comparison.
 
-The slopes are recomputed here for methods transparency. The output for diff_slope is nearly identical values (r > .995) but not exact, same for slope_all (r > .999); difference may be due to updated R packages/estimation noise...
 ```{r}
 ## Sensitivity to fairness
 # Function to extract sub-level fairness slope
@@ -302,9 +301,9 @@ jn <- johnson_neyman(m_jn,
   sig.color = cb_palette[11],
   insig.color = "gray",
   line.thickness = 1,
-  y.label = "Slope of Sensitivity to Fairness, Social > Nonsocial",
-  modx.label = "Extrinsic Affect-Improving", 
-  title = "Activation, dlPFC, Extrinsic Affect-Improving")
+  y.label = "Association between behavioral and neural\nfairness sensitivity (social − nonsocial)",
+  modx.label = "Other-directed emotion improving",
+  title = "dlPFC activation and other-directed emotion improving")
 jn
 ```
 
@@ -371,9 +370,9 @@ jn2 <- johnson_neyman(m_jn2,
   sig.color = cb_palette[1], 
   insig.color = "gray",
   line.thickness = 1,
-  y.label = "Slope of Sensitivity to Fairness, Social > Nonsocial",
-  modx.label = "Extrinsic Affect-Worsening", 
-  title = "PPI, amygdala - dmPFC, Extrinsic Affect-Worsening")
+  y.label = "Association between behavioral and neural\nfairness sensitivity (social − nonsocial)",
+  modx.label = "Other-directed emotion worsening",
+  title = "Amygdala–dmPFC connectivity and other-directed emotion worsening")
 jn2
 ```
 
@@ -602,7 +601,8 @@ p_supp_fairness_slope_eros <- ggplot(df_long, aes(x = score, y = slope_adj)) +
   labs(
     x = "EROS Subscale Score",
     y = "Sensitivity to Fairness\n(adjusted for age and gender)") +
-  theme_minimal(base_size = 18)
+  theme_minimal(base_size = 18) +
+  theme(strip.text = element_text(size = 12))
 p_supp_fairness_slope_eros
 ```
 
@@ -629,7 +629,8 @@ p_supp_eros_hist <- ggplot(eros_long, aes(x = score, fill = EROS_scale)) +
   guides(fill = "none") +
   labs(x = "EROS subscale score", y = "Number of participants") +
   theme_minimal(base_size = 18) +
-  theme(panel.grid.minor = element_blank(),
+  theme(strip.text = element_text(size = 12),
+      panel.grid.minor = element_blank(),
       panel.border = element_rect(color = "black", fill = NA, linewidth = 0.5))
 p_supp_eros_hist
 
